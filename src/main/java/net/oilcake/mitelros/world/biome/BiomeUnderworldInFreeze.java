@@ -5,7 +5,7 @@ import net.oilcake.mitelros.entity.mob.EntityBoneBodyguard;
 import net.oilcake.mitelros.entity.mob.EntityRetinueZombie;
 import net.oilcake.mitelros.entity.mob.EntitySpiderKing;
 import net.oilcake.mitelros.entity.mob.EntityStalkerCreeper;
-import net.oilcake.mitelros.world.WorldGenUnderworldCastle;
+import net.oilcake.mitelros.world.structure.MapGenUnderworldCastle;
 
 import java.util.List;
 import java.util.Random;
@@ -71,14 +71,8 @@ public class BiomeUnderworldInFreeze extends BiomeGenUnderworld {
         if (!par1World.isUnderworld()) return;
         placeMycelium(par1World, par3, par4);
         super.decorate(par1World, par2Random, par3, par4);
-        if (par2Random.nextInt(4095) == 0) {
-            int i = par3 + par2Random.nextInt(16) + 8;
-            int j = par4 + par2Random.nextInt(16) + 8;
-            WorldGenUnderworldCastle var7 = new WorldGenUnderworldCastle();
-            if (Minecraft.inDevMode())
-                System.out.println("Generate Castle at " + i + " " + j + ".");
-            var7.generate(par1World, par2Random, i, par1World.getHeightValue(i, j) + 1, j);
-        }
+        // Retain the legacy extra chance draw before the frozen biome's lava and emeralds.
+        par2Random.nextInt(4095);
         int var5 = 8 + par2Random.nextInt(24);
         int var6;
         for (var6 = 0; var6 < var5; var6++) {
@@ -104,5 +98,6 @@ public class BiomeUnderworldInFreeze extends BiomeGenUnderworld {
             if (y == Block.stone.blockID)
                 par1World.setBlock(count, temp, x, Block.oreEmerald.blockID, 0, 2);
         }
+        MapGenUnderworldCastle.INSTANCE.populate(par1World, par3 >> 4, par4 >> 4);
     }
 }

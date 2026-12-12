@@ -55,14 +55,14 @@ dependencies {
 
     // these are necessary for running
     implementation "com.github.MinecraftIsTooEasy:ManyLib:2.3.1"
-    implementation "org.moddedmite:rusted-iron-core:1.5.8"
+    implementation "org.moddedmite:rusted-iron-core:1.6.1"
     implementation "com.github.MinecraftIsTooEasy:Conditional-Mixin:0.6.4"
 
     // compile needed, runtime not needed
     compileOnly "com.github.MinecraftIsTooEasy:EMI:1.1.26"
     compileOnly "com.github.MinecraftIsTooEasy:MITE-ITE:2.0.25"
     compileOnly "com.github.MinecraftIsTooEasy:Baubles:1.1.2"
-    compileOnly "com.github.MinecraftIsTooEasy:NewShop:1.0.6"
+    compileOnly "org.moddedmite:newshop:1.1.1"
     compileOnly "com.github.MinecraftIsTooEasy:Shop:1.0.5"
     compileOnly "com.github.MinecraftIsTooEasy:RWG:1.4.2"
     compileOnly "com.github.MinecraftIsTooEasy:Extreme:0.1.6.12"
@@ -74,7 +74,8 @@ dependencies {
 //    localRuntime "org.moddedmite:enchantdivine:1.0.3"
     localRuntime "com.github.MinecraftIsTooEasy:EMI:1.1.26"
     localRuntime "org.moddedmite:modern-mite:3.7.8"
-    localRuntime "org.moddedmite:ommc:1.4.5"
+    localRuntime "org.moddedmite:omc:3.0.2"
+    localRuntime "org.moddedmite:ommc:1.4.6"
     localRuntime "org.moddedmite:wise-inventory:1.0.5"
     localRuntime "com.github.MinecraftIsTooEasy:Neodymium:1.1.1"
     localRuntime "org.moddedmite:waila:2.0.8"

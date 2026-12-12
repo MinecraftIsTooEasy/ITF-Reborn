@@ -19,7 +19,6 @@
   "mixins": [
     "block.BlockAnvilMixin",
     "block.BlockBushMixin",
-    "block.BlockCropsMixin",
     "block.BlockDeadBushMixin",
     "block.BlockFluidMixin",
     "block.BlockFurnaceMixin",
@@ -31,7 +30,6 @@
     "block.BlockOreMixin",
     "block.BlockPortalMixin",
     "block.BlockSaplingMixin",
-    "block.BlockStemMixin",
     "block.BlockTorchMixin",
     "block.IMixinBlock",
     "block.entity.TileEntityBeaconMixin",

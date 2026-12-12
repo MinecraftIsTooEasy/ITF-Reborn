@@ -5,12 +5,27 @@ import moddedmite.rustedironcore.api.event.handler.GravelDropHandler;
 import moddedmite.rustedironcore.api.event.listener.IArrowRegisterListener;
 import moddedmite.rustedironcore.api.item.ArrowRegistry;
 import net.oilcake.mitelros.ITFStart;
+import net.oilcake.mitelros.mixin.interfaces.ITFWorld;
 import net.oilcake.mitelros.event.listener.*;
 import net.oilcake.mitelros.material.Materials;
 import net.oilcake.mitelros.registry.item.Items;
+import static moddedmite.rustedironcore.api.world.Dimension.UNDERWORLD;
+import net.oilcake.mitelros.world.structure.MapGenUnderworldCastle;
+import net.oilcake.mitelros.world.structure.StructureUnderworldCastleStart;
+import net.oilcake.mitelros.world.structure.ComponentUnderworldCastle;
 
 public class ITFEventRIC extends Handlers {
     public static void register() {
+        MapGen.register(event -> event.registerStructure(UNDERWORLD, MapGenUnderworldCastle.INSTANCE));
+        StructureNBT.register(event -> {
+            event.registerStructureStart(StructureUnderworldCastleStart.class, "miteitfrb:lich_castle");
+            event.registerStructureComponent(ComponentUnderworldCastle.class, "miteitfrb:lich_castle_piece");
+        });
+
+        // Same position as the previous crop/stem mixins: before neighboring-soil additions.
+        Plant.registerBaseGrowthModifier((plant, world, x, y, z, growth) ->
+                growth * ITFWorld.getSeasonGrowFactor(world));
+
         FurnaceUpdate.register(new FurnaceListener());
 
         Enchanting.register(new EnchantingListener());

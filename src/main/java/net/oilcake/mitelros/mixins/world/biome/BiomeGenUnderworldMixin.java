@@ -3,7 +3,8 @@ package net.oilcake.mitelros.mixins.world.biome;
 import net.minecraft.*;
 import net.oilcake.mitelros.config.ITFConfig;
 import net.oilcake.mitelros.entity.mob.*;
-import net.oilcake.mitelros.world.WorldGenUnderworldCastle;
+import net.oilcake.mitelros.world.biome.BiomeUnderworldInFreeze;
+import net.oilcake.mitelros.world.structure.MapGenUnderworldCastle;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -48,16 +49,8 @@ public class BiomeGenUnderworldMixin extends BiomeGenBase {
 
     @Inject(method = "decorate", at = @At("TAIL"))
     public void itfDecorate(World par1World, Random par2Random, int par3, int par4, CallbackInfo ci) {
-        if (par2Random.nextInt(2048) == 0) {
-            int i = par3 + par2Random.nextInt(16) + 8;
-            int j = par4 + par2Random.nextInt(16) + 8;
-            WorldGenUnderworldCastle var7 = new WorldGenUnderworldCastle();
-            if (var7.generate(par1World, par2Random, i, par1World.getHeightValue(i, j) + 1, j)) {
-                if (Minecraft.inDevMode()) {
-                    System.out.println("Generate Castle at " + i + " " + j + ".");
-                }
-            }
-        }
+        // Retain the legacy chance draw so ordinary chunks keep their lava random sequence.
+        par2Random.nextInt(2048);
         int var5 = 8 + par2Random.nextInt(24);
         for (int var6 = 0; var6 < var5; var6++) {
             int var7 = par3 + par2Random.nextInt(16);
@@ -72,6 +65,10 @@ public class BiomeGenUnderworldMixin extends BiomeGenBase {
                 if (var10 == Block.stone.blockID)
                     par1World.setBlock(var7, var8, var9, Block.lavaStill.blockID, 0, 2);
             }
+        }
+        // The frozen subclass adds more decoration after super.decorate returns.
+        if (!((Object) this instanceof BiomeUnderworldInFreeze)) {
+            MapGenUnderworldCastle.INSTANCE.populate(par1World, par3 >> 4, par4 >> 4);
         }
     }
 }

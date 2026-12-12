@@ -60,3 +60,8 @@ accessible class net/minecraft/GuiBeaconButtonPower
 accessible field net/minecraft/GenLayer chunkSeed J
 
 accessible method net/minecraft/EntityVillager adjustProbability (F)F
+accessible field net/minecraft/ChunkProviderServer currentChunkLoader Lnet/minecraft/IChunkLoader;
+accessible field net/minecraft/AnvilChunkLoader chunkSaveLocation Ljava/io/File;
+accessible field net/minecraft/MapGenStructure field_143029_e Lnet/minecraft/MapGenStructureData;
+accessible method net/minecraft/MapGenStructure func_143027_a (Lnet/minecraft/World;)V
+accessible method net/minecraft/MapGenStructure func_143026_a (IILnet/minecraft/StructureStart;)V
