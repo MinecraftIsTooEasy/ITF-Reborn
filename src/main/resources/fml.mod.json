@@ -6,7 +6,7 @@
   "depends": {
     "fishmodloader": ">=3.4.1",
     "many-lib": ">=2.3.0",
-    "rusted_iron_core": ">=1.6.1",
+    "rusted_iron_core": ">=1.6.2",
     "conditional-mixin": "*"
   },
   "breaks": {
