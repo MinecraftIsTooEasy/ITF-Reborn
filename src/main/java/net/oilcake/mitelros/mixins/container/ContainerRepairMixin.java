@@ -144,10 +144,10 @@ public abstract class ContainerRepairMixin extends Container implements ITFConta
 
     @ModifyExpressionValue(method = "updateRepairOutput", at = @At(value = "INVOKE", target = "Lnet/minecraft/Enchantment;canEnchantItem(Lnet/minecraft/Item;)Z"))
     private boolean checkConflict(boolean original, @Local Enchantment enchantment) {
-        if (AnvilSystem.isActive()) {
-            return original && AnvilSystem.canApplyTogether(this.inputSlots.getStackInSlot(0), enchantment);
-        }
-        return original;
+        if (!original || !AnvilSystem.isActive()) return original;
+        ItemStack itemStack = this.inputSlots.getStackInSlot(0);
+        NBTTagList enchantmentsOfBook = this.inputSlots.getStackInSlot(1).getStoredEnchantmentTagList();
+        return AnvilSystem.isEnchantmentUpgrade(itemStack, enchantmentsOfBook, enchantment) || AnvilSystem.canApplyTogether(itemStack, enchantment);
     }
 
     @Inject(method = "updateRepairOutput", at = @At(value = "INVOKE", target = "Lnet/minecraft/ItemStack;clearEnchantTagList()V"))

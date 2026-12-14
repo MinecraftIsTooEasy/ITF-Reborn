@@ -57,6 +57,18 @@ public class AnvilSystem {
         return canApplyTogether(getEnchantments(stack), enchantment);
     }
 
+    public static boolean isEnchantmentUpgrade(ItemStack itemStack, NBTTagList enchantmentsOfBook, Enchantment enchantment) {
+        Integer currentLevel = getEnchantments(itemStack).get(enchantment);
+        if (currentLevel == null) return false;
+        for (int i = 0; i < enchantmentsOfBook.tagCount(); i++) {
+            NBTTagCompound tag = (NBTTagCompound) enchantmentsOfBook.tagAt(i);
+            if (tag.getShort("id") == enchantment.effectId) {
+                return tag.getShort("lvl") >= currentLevel;
+            }
+        }
+        return false;
+    }
+
     public static boolean canApplyTogether(Map<Enchantment, Integer> enchantmentMap, Enchantment enchantment) {
         for (Enchantment enchantmentInMap : enchantmentMap.keySet()) {
             if (enchantmentInMap.effectId == enchantment.effectId) continue;
